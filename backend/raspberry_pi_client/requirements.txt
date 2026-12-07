@@ -1,0 +1,7 @@
+﻿requests>=2.31.0
+pydantic>=2.0.0
+
+# Optional hardware libraries (install on physical Raspberry Pi 4):
+# opencv-python-headless>=4.8.0
+# ultralytics>=8.0.0
+# RPi.GPIO>=0.7.1

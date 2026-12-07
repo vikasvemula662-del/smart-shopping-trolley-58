@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Shopping Trolley System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1565C0;
+      --secondary: #2E7D32;
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --border: #e0e7ef;
+      --text: #1a2335;
+      --text-muted: #6b7a99;
+      --radius: 20px;
+      --shadow: 0 10px 30px rgba(0,0,0,0.08);
+      --tr: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #e3f2fd 0%, #e8f5e9 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .container {
+      width: 100%;
+      max-width: 600px;
+      text-align: center;
+    }
+    .logo-wrap {
+      font-size: 4.5rem;
+      margin-bottom: 0.5rem;
+      animation: float 4s ease-in-out infinite;
+      display: inline-block;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+    h1 span {
+      color: var(--secondary);
+    }
+    p.desc {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 2.5rem;
+      line-height: 1.6;
+    }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+    @media (max-width: 500px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.5rem 1.5rem;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      transition: all var(--tr);
+    }
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+      border-color: var(--primary);
+    }
+    .card.admin:hover {
+      border-color: var(--secondary);
+    }
+    .card-icon {
+      font-size: 3.5rem;
+    }
+    .card-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .card-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+    .card-arrow {
+      font-size: 1.3rem;
+      color: var(--primary);
+      margin-top: 0.5rem;
+      transition: transform var(--tr);
+    }
+    .card:hover .card-arrow {
+      transform: translateX(5px);
+    }
+    .card.admin .card-arrow {
+      color: var(--secondary);
+    }
+    footer {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="logo-wrap">🛒</div>
+  <h1>Smart<span>Cart</span> System</h1>
+  <p class="desc">AI & IoT Based Smart Shopping Trolley with Automatic Billing System.<br>Select your entry portal to proceed.</p>
+
+  <div class="cards-grid">
+    <a href="./src/pages/User/index.html" class="card">
+      <div class="card-icon">👤</div>
+      <div class="card-title">User App</div>
+      <div class="card-desc">Simulate shopping cart scanning and customer checkout portal</div>
+      <div class="card-arrow">→</div>
+    </a>
+    <a href="./src/pages/Admin/admin.html" class="card admin">
+      <div class="card-icon">🛡️</div>
+      <div class="card-title">Store Admin</div>
+      <div class="card-desc">Manage store inventory, orders, customers and IoT trolleys</div>
+      <div class="card-arrow">→</div>
+    </a>
+  </div>
+
+  <footer>SmartCart B.Tech Project &copy; 2026 – Released under MIT License</footer>
+</div>
+
+</body>
+</html>

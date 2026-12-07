@@ -1,0 +1,25 @@
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+**/node_modules/
+**/.venv/
+**/venv/
+
+# Python caches and test output
+**/__pycache__/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Build output
+**/dist/
+**/build/
+
+# Local data and private notes
+backend/content/runs/
+backend/smart_trolley_db_backup.sql
+**/PROJECT_CONTEXT.md
+**/BACKUP_CHECKLIST.md

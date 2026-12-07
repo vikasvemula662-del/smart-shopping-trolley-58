@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexCart – Smart Shopping</title>
+  <meta name="description" content="NexCart – AI-powered smart shopping cart with real-time billing, product recognition, and seamless checkout." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div id="app">
+
+  <!-- ===== SCREEN 1: LOGIN (Full Screen Landscape) ===== -->
+  <div class="screen active" id="screen-login">
+    <div class="login-split">
+      <div class="login-brand">
+        <div class="brand-logo">🛒</div>
+        <h1 class="brand-name">NexCart</h1>
+        <p class="brand-tag">Shop Smarter. Pay Faster.</p>
+        <div class="brand-features">
+          <div class="feat">📷 &nbsp;AI Product Recognition</div>
+          <div class="feat">💰 &nbsp;Real-Time Billing</div>
+          <div class="feat">🏷️ &nbsp;Auto Coupons & Offers</div>
+          <div class="feat">💳 &nbsp;Instant Checkout</div>
+        </div>
+      </div>
+      <div class="login-form-panel">
+        <div class="card login-card">
+          <h2 class="form-title">Welcome Back 👋</h2>
+          <div class="lang-row">
+            <span class="lang-label">🌐 Language</span>
+            <select class="lang-select"><option>English</option><option>Hindi</option><option>Tamil</option><option>Telugu</option></select>
+          </div>
+          <div class="input-group">
+            <label>Email / Phone</label>
+            <input type="text" placeholder="you@example.com" value="vikas@nexcart.com" />
+          </div>
+          <div class="input-group">
+            <label>Password</label>
+            <input type="password" placeholder="••••••••" value="password123" />
+          </div>
+          <button class="btn btn-primary full-width" onclick="loginAndGo('screen-dashboard')">Login →</button>
+          <div class="divider"><span>or</span></div>
+          <button class="btn btn-outline full-width" onclick="loginAndGo('screen-dashboard')">📷 Scan Loyalty QR</button>
+          <div class="auth-links">
+            <button class="link-btn" onclick="loginAndGo('screen-dashboard')">Create Account</button>
+            <button class="link-btn" onclick="loginAndGo('screen-dashboard')">Guest Mode →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== APP SHELL: Sidebar + Content ===== -->
+  <div id="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside id="sidebar">
+      <div class="sb-logo">
+        <span class="sb-logo-icon">🛒</span>
+        <span class="sb-logo-text">NexCart</span>
+      </div>
+      <div class="sb-user">
+        <div class="avatar">V</div>
+        <div class="sb-user-info">
+          <div class="sb-name">Vikas</div>
+          <div class="sb-tier">🥇 Gold Member</div>
+        </div>
+      </div>
+      <div class="sb-bill-card">
+        <div class="sb-bill-row">
+          <span class="sb-bill-label">Cart Total</span>
+          <span id="sb-item-count">5 items</span>
+        </div>
+        <div class="sb-bill-amount" id="sb-total">₹295</div>
+        <div class="sb-budget-bar"><div class="sb-budget-fill" id="sb-budget-fill-bar" style="width:49%"></div></div>
+        <div class="sb-budget-edit-row">
+          <div class="sb-budget-label" id="sb-budget-label">49% of ₹600 budget used</div>
+          <button class="sb-edit-btn" onclick="toggleBudgetEdit()" title="Edit budget">✏️</button>
+        </div>
+        <div class="sb-budget-input-row" id="budget-input-row" style="display:none">
+          <span class="sb-budget-currency">₹</span>
+          <input type="number" id="budget-input" placeholder="Set your budget" class="budget-edit-input" min="100" max="99999" />
+          <button class="sb-save-btn" onclick="saveBudget()">Set</button>
+        </div>
+      </div>
+      <nav class="sb-nav">
+        <button class="sb-btn" id="snav-screen-dashboard" onclick="goTo('screen-dashboard')"><span class="sb-icon">🏠</span><span>Home</span></button>
+        <button class="sb-btn" id="snav-screen-recognition" onclick="goTo('screen-recognition')"><span class="sb-icon">📷</span><span>Scan Item</span></button>
+        <button class="sb-btn" id="snav-screen-list" onclick="goTo('screen-list')"><span class="sb-icon">📋</span><span>Shopping List</span></button>
+        <button class="sb-btn" id="snav-screen-cart" onclick="goTo('screen-cart')"><span class="sb-icon">🛒</span><span>My Cart</span><span class="sb-badge" id="cart-badge">5</span></button>
+        <button class="sb-btn" id="snav-screen-billing" onclick="goTo('screen-billing')"><span class="sb-icon">💰</span><span>Billing</span></button>
+        <button class="sb-btn" id="snav-screen-recommendations" onclick="goTo('screen-recommendations')"><span class="sb-icon">✨</span><span>Recommendations</span></button>
+        <button class="sb-btn" id="snav-screen-coupons" onclick="goTo('screen-coupons')"><span class="sb-icon">🏷️</span><span>Coupons</span></button>
+        <button class="sb-btn" id="snav-screen-loyalty" onclick="goTo('screen-loyalty')"><span class="sb-icon">⭐</span><span>Rewards</span></button>
+        <button class="sb-btn" id="snav-screen-analytics" onclick="goTo('screen-analytics')"><span class="sb-icon">📊</span><span>Analytics</span></button>
+      </nav>
+      <div class="sb-footer">
+        <button class="btn btn-primary full-width checkout-btn" onclick="goTo('screen-payment')">💳 Checkout · ₹420</button>
+      </div>
+    </aside>
+
+    <!-- CONTENT AREA -->
+    <div id="content-area">
+
+      <!-- SCREEN 2: DASHBOARD -->
+      <div class="screen" id="screen-dashboard">
+        <div class="screen-header">
+          <div><h2 class="screen-title">Hello, Vikas 👋</h2><p class="screen-sub">Let's shop smart today</p></div>
+          <div class="store-badge">📍 FreshMart, Sector 12</div>
+        </div>
+        <div class="ls-two-col">
+          <div class="ls-col">
+            <div class="search-wrap" style="padding:0">
+              <input class="search-input" placeholder="🔍 Search products..." onclick="goTo('screen-recognition')" readonly />
+            </div>
+            <div class="section-title" style="padding:0.5rem 0 0.25rem">Categories</div>
+            <div class="categories-grid" style="padding:0">
+              <div class="cat-chip" onclick="showCategory('Fruits')">🍎<br><small>Fruits</small></div>
+              <div class="cat-chip" onclick="showCategory('Vegetables')">🥦<br><small>Vegetables</small></div>
+              <div class="cat-chip" onclick="showCategory('Dairy')">🥛<br><small>Dairy</small></div>
+              <div class="cat-chip" onclick="showCategory('Snacks')">🍿<br><small>Snacks</small></div>
+              <div class="cat-chip" onclick="showCategory('Meat')">🥩<br><small>Meat</small></div>
+              <div class="cat-chip" onclick="showCategory('Personal Care')">🧴<br><small>Personal Care</small></div>
+              <div class="cat-chip" onclick="showCategory('Beverages')">🥤<br><small>Beverages</small></div>
+              <div class="cat-chip" onclick="showCategory('Bakery')">🧁<br><small>Bakery</small></div>
+            </div>
+          </div>
+          <div class="ls-col">
+            <div class="section-title" style="padding:0 0 0.25rem">Today's Offers <span class="badge-hot">HOT</span></div>
+            <div class="offers-stack">
+              <div class="offer-card" onclick="goTo('screen-coupons')"><div class="offer-pct">20% OFF</div><div class="offer-name">Fresh Dairy Products</div><div class="offer-code">DAIRY20</div></div>
+              <div class="offer-card green" onclick="goTo('screen-coupons')"><div class="offer-pct">₹50 OFF</div><div class="offer-name">Fruits & Vegetables</div><div class="offer-code">FRESH50</div></div>
+              <div class="offer-card orange" onclick="goTo('screen-coupons')"><div class="offer-pct">15% OFF</div><div class="offer-name">All Snacks</div><div class="offer-code">MUNCH15</div></div>
+            </div>
+            <div class="cart-status-bar" onclick="goTo('screen-cart')" style="margin:0">
+              <span>🛒 Cart · 5 items</span><span class="cart-total">₹420 →</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN 3: RECOGNITION -->
+      <div class="screen" id="screen-recognition">
+        <div class="screen-header">
+          <div><h2 class="screen-title">📷 Product Scanner</h2><p class="screen-sub">Point camera at any product to detect automatically</p></div>
+        </div>
+        <div class="ls-two-col">
+          <div class="ls-col">
+            <div class="camera-view" style="margin:0;height:300px">
+              <div class="camera-overlay"><div class="scan-frame"></div><div class="scan-line"></div></div>
+              <div class="camera-label">📷 Camera Active — Point at product</div>
+            </div>
+            <div class="section-title" style="padding:0.5rem 0 0.25rem">Recently Scanned</div>
+            <div class="recent-list" style="padding:0">
+              <div class="recent-item"><span>🍞 Britannia Bread</span><span class="recent-price">₹40</span></div>
+              <div class="recent-item"><span>🍎 Apple (3pc)</span><span class="recent-price">₹60</span></div>
+            </div>
+          </div>
+          <div class="ls-col">
+            <div class="card detected-card" style="margin:0">
+              <div class="detected-header">
+                <div class="detected-icon">🥛</div>
+                <div class="detected-info">
+                  <h3>Amul Full Cream Milk</h3>
+                  <p class="detected-brand">Amul · 500ml</p>
+                  <div class="confidence-row">
+                    <span class="conf-label">Confidence</span>
+                    <div class="conf-bar"><div class="conf-fill" style="width:94%"></div></div>
+                    <span class="conf-pct">94%</span>
+                  </div>
+                </div>
+              </div>
+              <div class="detected-footer">
+                <div class="price-tag">₹30 / unit</div>
+                <div class="qty-ctrl">
+                  <button class="qty-btn" onclick="changeQty(-1)">−</button>
+                  <span id="scan-qty">1</span>
+                  <button class="qty-btn" onclick="changeQty(1)">+</button>
+                </div>
+                <button class="btn btn-primary" onclick="addToCartFromScan()">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN 4: CART -->
+      <div class="screen" id="screen-cart">
+        <div class="screen-header">
+          <div><h2 class="screen-title">🛒 My Cart</h2><p class="screen-sub">Review your selected items</p></div>
+          <button class="btn btn-outline" onclick="goTo('screen-list')" style="min-height:auto;padding:0.5rem 1rem">View Shopping List</button>
+        </div>
+        <div class="ls-two-col">
+          <div class="ls-col cart-col-items">
+            <div class="cart-items" id="cart-items-list" style="padding:0"></div>
+          </div>
+          <div class="ls-col cart-col-summary">
+            <div class="card" style="margin:0">
+              <div class="section-title" style="padding:0 0 0.75rem">Order Summary</div>
+              <div class="summary-row"><span>Subtotal</span><span id="cart-subtotal">₹295</span></div>
+              <div class="summary-row discount"><span>Discount (SAVE20)</span><span>−₹59</span></div>
+              <div class="summary-row"><span>Tax (5%)</span><span>₹12</span></div>
+              <div class="summary-row total"><span>Total</span><span id="cart-total-display">₹248</span></div>
+              <button class="btn btn-primary full-width" style="margin-top:1rem" onclick="goTo('screen-billing')">Proceed to Billing →</button>
+              <button class="btn btn-outline full-width" style="margin-top:0.5rem" onclick="goTo('screen-coupons')">🏷️ Apply Coupon</button>
+              <button class="btn btn-outline full-width" style="margin-top:0.5rem" onclick="goTo('screen-analytics')">📊 Spend Analytics</button>
+            </div>
+            <div class="card" style="margin:0">
+              <div class="section-title" style="padding:0 0 0.75rem">🥗 Nutrition Summary</div>
+              <div class="nut-grid" id="nut-grid"></div>
+              <div id="nut-bars"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN 5: BILLING -->
+      <div class="screen" id="screen-billing">
+        <div class="screen-header">
+          <div><h2 class="screen-title">💰 Real-Time Billing</h2><p class="screen-sub">Live expenditure tracking</p></div>
+          <div class="live-dot-row"><div class="live-dot"></div><span>Live Tracking</span></div>
+        </div>
+        <div class="ls-two-col">
+          <div class="ls-col">
+            <div class="card billing-live" style="margin:0">
+              <div class="billing-amount">₹420</div>
+              <p class="billing-label">Current Session Total</p>
+            </div>
+            <div class="card budget-card" style="margin:0">
+              <div class="budget-header"><span>Budget Tracker</span><span class="budget-val">₹420 / ₹600</span></div>
+              <div class="budget-bar"><div class="budget-fill" style="width:70%"></div></div>
+              <p class="budget-msg">70% of budget used · ₹180 remaining</p>
+            </div>
+          </div>
+          <div class="ls-col">
+            <div class="card billing-breakdown" style="margin:0">
+              <div class="section-title" style="padding:0 0 0.75rem">Bill Breakdown</div>
+              <div class="summary-row"><span>Subtotal</span><span>₹450</span></div>
+              <div class="summary-row discount"><span>Discount</span><span>−₹50</span></div>
+              <div class="summary-row"><span>GST (5%)</span><span>₹20</span></div>
+              <div class="summary-row total"><span>Final Total</span><span>₹420</span></div>
+            </div>
+            <button class="btn btn-primary full-width" onclick="goTo('screen-recommendations')">View Recommendations →</button>
+            <button class="btn btn-outline full-width" onclick="goTo('screen-payment')">Proceed to Payment →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN 6: SHOPPING LIST -->
+      <div class="screen" id="screen-list">
+        <div class="screen-header">
+          <div><h2 class="screen-title">📋 Shopping List</h2><p class="screen-sub">Track what you need to buy</p></div>
+          <div style="display:flex;gap:0.5rem">
+            <button class="chip-btn" onclick="startVoice()">🎤 Voice Input</button>
+            <button class="chip-btn" onclick="importList()">📲 Import from App</button>
+          </div>
+        </div>
+        <div class="ls-two-col">
+          <div class="ls-col">
+            <ul class="shopping-list" id="shopping-list" style="padding:0"></ul>
+          </div>
+          <div class="ls-col">
+            <div class="card" style="margin:0">
+              <div class="section-title" style="padding:0 0 0.75rem">Add New Item</div>
+              <div class="add-item-row" style="padding:0;flex-direction:column;gap:0.75rem">
+                <input class="search-input" id="new-item-input" placeholder="Type item name..." style="width:100%" />
+                <button class="btn btn-primary full-width" onclick="addListItem()">+ Add to List</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN 7: RECOMMENDATIONS -->
+      <div class="screen" id="screen-recommendations">
+        <div class="screen-header">
+          <div><h2 class="screen-title">✨ AI Recommendations</h2><p class="screen-sub">Based on your cart and shopping history</p></div>
+        </div>
+        <div class="ls-two-col">
+          <div class="ls-col">
+            <div class="section-title" style="padding:0 0 0.5rem">Pairs Well With</div>
+            <div class="rec-grid" id="rec-grid" style="padding:0;grid-template-columns:1fr 1fr"></div>
+          </div>
+          <div class="ls-col">
+            <div class="section-title" style="padding:0 0 0.5rem">Frequently Bought</div>
+            <div class="freq-list" id="freq-list" style="padding:0"></div>
+            <button class="btn btn-primary full-width" style="margin-top:0.5rem" onclick="goTo('screen-coupons')">View Coupons →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN 8: COUPONS -->
+      <div class="screen" id="screen-coupons">
+        <div class="screen-header">
+          <div><h2 class="screen-title">🏷️ Coupons & Offers</h2><p class="screen-sub">Apply discounts to save more</p></div>
+          <div class="coupon-input-row" style="padding:0;gap:0.5rem">
+            <input class="search-input" id="coupon-code-input" placeholder="Enter coupon code..." style="width:220px" />
+            <button class="btn btn-primary" onclick="applyCoupon()">Apply</button>
+          </div>
+        </div>
+        <div id="coupons-list" style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;padding:1.25rem 1.5rem"></div>
+      </div>
+
+      <!-- SCREEN 9: LOYALTY -->
+      <div class="screen" id="screen-loyalty">
+        <div class="screen-header">
+          <div><h2 class="screen-title">⭐ Loyalty Rewards</h2><p class="screen-sub">Your points and available rewards</p></div>
+        </div>
+        <div class="ls-two-col">
+          <div class="ls-col">
+            <div class="card loyalty-hero" style="margin:0">
+              <div class="loyalty-id">Member ID: CC-2024-00847</div>
+              <div class="loyalty-points">450</div>
+              <div class="loyalty-pts-label">Reward Points</div>
+              <div class="loyalty-tier"><span class="tier-badge gold">🥇 Gold Member</span></div>
+            </div>
+            <div class="points-history" id="points-history" style="padding:0"></div>
+          </div>
+          <div class="ls-col">
+            <div class="section-title" style="padding:0 0 0.5rem">Available Rewards</div>
+            <div class="rewards-list" id="rewards-list" style="padding:0"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN 10: PAYMENT -->
+      <div class="screen" id="screen-payment">
+        <div class="screen-header">
+          <div><h2 class="screen-title">💳 Payment</h2><p class="screen-sub">Complete your purchase securely</p></div>
+        </div>
+        <div class="ls-two-col">
+          <div class="ls-col">
+            <div class="card payment-amount" style="margin:0">
+              <p class="pay-label">Amount to Pay</p>
+              <p class="pay-amount">₹420</p>
+              <p class="pay-secure">🔒 NexCart Secure Checkout</p>
+            </div>
+            <div class="section-title" style="padding:0.75rem 0 0.5rem">Choose Payment Method</div>
+            <div class="payment-methods" id="payment-methods" style="padding:0">
+              <div class="pay-method selected" id="pm-upi" onclick="selectPayment('upi')"><span class="pm-icon">📱</span><span>UPI</span><span class="pm-check">✓</span></div>
+              <div class="pay-method" id="pm-qr" onclick="selectPayment('qr')"><span class="pm-icon">🔳</span><span>QR Code</span><span class="pm-check"></span></div>
+              <div class="pay-method" id="pm-card" onclick="selectPayment('card')"><span class="pm-icon">💳</span><span>Debit / Credit Card</span><span class="pm-check"></span></div>
+              <div class="pay-method" id="pm-wallet" onclick="selectPayment('wallet')"><span class="pm-icon">👛</span><span>Wallet (Paytm)</span><span class="pm-check"></span></div>
+            </div>
+          </div>
+          <div class="ls-col">
+            <div class="upi-input" id="upi-panel" style="padding:0">
+              <div class="card" style="margin:0">
+                <div class="section-title" style="padding:0 0 0.75rem">Enter UPI ID</div>
+                <input class="search-input" placeholder="e.g. vikas@upi" style="width:100%" />
+                <button class="btn btn-primary full-width" style="margin-top:1rem" onclick="processPayment()">Pay ₹420 →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN 11: RECEIPT -->
+      <div class="screen" id="screen-receipt">
+        <div class="screen-header">
+          <div><h2 class="screen-title">✅ Receipt</h2><p class="screen-sub">Your digital receipt</p></div>
+          <button class="btn btn-outline" onclick="goTo('screen-dashboard')" style="min-height:auto;padding:0.5rem 1rem">🏠 New Session</button>
+        </div>
+        <div class="ls-two-col">
+          <div class="ls-col">
+            <div class="receipt-success" style="padding:1rem 0 0">
+              <div class="success-ring">✓</div>
+              <h3>Payment Successful!</h3>
+              <p>Thank you for shopping with NexCart</p>
+            </div>
+            <div class="receipt-actions">
+              <button class="btn btn-outline" onclick="shareReceipt('email')">📧 Email</button>
+              <button class="btn btn-outline" onclick="shareReceipt('sms')">💬 SMS</button>
+              <button class="btn btn-primary" onclick="downloadPDF()">⬇ PDF</button>
+            </div>
+          </div>
+          <div class="ls-col">
+            <div class="card receipt-card" id="receipt-card" style="margin:0"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN: ANALYTICS -->
+      <div class="screen" id="screen-analytics">
+        <div class="screen-header">
+          <div><h2 class="screen-title">📊 Spend Analytics</h2><p class="screen-sub">Breakdown of your cart spending by category</p></div>
+        </div>
+        <div class="ls-two-col">
+          <div class="ls-col">
+            <div class="card" style="margin:0">
+              <div class="section-title" style="padding:0 0 0.5rem">Category Distribution</div>
+              <div class="donut-wrap">
+                <div style="position:relative">
+                  <div class="donut-chart" id="donut-chart"></div>
+                  <div class="donut-hole"><div class="donut-total" id="donut-total">₹0</div><div class="donut-hole-label">Total Spent</div></div>
+                </div>
+              </div>
+              <div class="legend" id="chart-legend"></div>
+            </div>
+          </div>
+          <div class="ls-col">
+            <div class="card" style="margin:0">
+              <div class="section-title" style="padding:0 0 0.75rem">Category Breakdown</div>
+              <table class="cat-table" id="cat-table"></table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN: CATEGORY PRODUCTS -->
+      <div class="screen" id="screen-category">
+        <div class="screen-header">
+          <div><h2 class="screen-title" id="cat-screen-title">Category</h2><p class="screen-sub" id="cat-screen-sub">5 products available</p></div>
+          <button class="btn btn-outline" onclick="goTo('screen-dashboard')" style="min-height:auto;padding:0.5rem 1rem">← Back to Home</button>
+        </div>
+        <div class="cat-products-grid" id="cat-products-grid"></div>
+      </div>
+    </div><!-- end content-area -->
+  </div><!-- end app-shell -->
+
+  <div class="modal-overlay" id="budget-modal">
+    <div class="modal-box">
+      <div class="modal-icon">⚠️</div>
+      <div class="modal-title" id="modal-title">Budget Alert!</div>
+      <div class="modal-msg" id="modal-msg">You are approaching your budget limit.</div>
+      <div class="modal-bar"><div class="modal-bar-fill" id="modal-bar-fill" style="width:0%"></div></div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="closeModal()">Continue Shopping</button>
+        <button class="btn btn-primary" onclick="closeModal();goTo('screen-billing')">View Billing →</button>
+      </div>
+    </div>
+  </div>
+  <div id="toast" class="toast"></div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

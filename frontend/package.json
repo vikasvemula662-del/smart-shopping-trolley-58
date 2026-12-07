@@ -1,0 +1,27 @@
+{
+  "name": "smart-shopping-trolley-system",
+  "version": "1.0.0",
+  "description": "AI & IoT Based Smart Shopping Trolley with Automatic Billing System Store Admin Dashboard",
+  "main": "index.html",
+  "scripts": {
+    "dev": "vite",
+    "host": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "serve:node": "node serve.js",
+    "serve": "powershell -ExecutionPolicy Bypass -File serve.ps1"
+  },
+  "keywords": [
+    "iot",
+    "smart-cart",
+    "smart-trolley",
+    "automatic-billing",
+    "store-admin",
+    "dashboard"
+  ],
+  "author": "Vikas Kumar",
+  "license": "MIT",
+  "devDependencies": {
+    "vite": "^5.0.12"
+  }
+}

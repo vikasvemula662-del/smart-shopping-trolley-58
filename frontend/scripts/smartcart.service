@@ -1,0 +1,15 @@
+[Unit]
+Description=Smart Shopping Trolley Web Server (Raspberry Pi 4)
+After=network.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/smart-cart
+ExecStart=/usr/bin/node /home/pi/smart-cart/serve.js
+Restart=always
+RestartSec=5
+Environment=NODE_ENV=production PORT=3000
+
+[Install]
+WantedBy=multi-user.target

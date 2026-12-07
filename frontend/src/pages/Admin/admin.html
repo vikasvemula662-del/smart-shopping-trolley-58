@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>SmartCart – Store Admin Dashboard</title>
+<meta name="description" content="AI & IoT Based Smart Shopping Trolley – Store Admin Dashboard">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<!-- ============================================================
+  PAGE: ROLE SELECTION
+  ============================================================ -->
+<div id="page-role" class="page">
+  <div class="role-page">
+    <div class="role-logo-wrap">🛒</div>
+    <div class="role-brand">SmartCart System</div>
+    <div class="role-sub">AI & IoT Based Smart Shopping Trolley with Automatic Billing</div>
+    <div class="role-heading">Choose Your Role</div>
+    <div class="role-cards">
+      <button class="role-card" onclick="goUser()">
+        <div class="role-card-icon">👁️¤</div>
+        <div class="role-card-title">User</div>
+        <div class="role-card-desc">Access the Smart Shopping App</div>
+        <div class="role-card-arrow">→</div>
+      </button>
+      <button class="role-card admin" onclick="showPage('page-login')">
+        <div class="role-card-icon">🛡</div>
+        <div class="role-card-title">Store Admin</div>
+        <div class="role-card-desc">Manage Store Operations & System</div>
+        <div class="role-card-arrow">→</div>
+      </button>
+    </div>
+    <div class="role-footer">SmartCart Admin v2.0 &copy; 2024 – All rights reserved</div>
+  </div>
+</div>
+
+<!-- ============================================================
+  PAGE: ADMIN LOGIN
+  ============================================================ -->
+<div id="page-login" class="page hidden">
+  <div class="login-bg">
+    <div class="login-blob b1"></div>
+    <div class="login-blob b2"></div>
+    <div class="login-blob b3"></div>
+  </div>
+  <div class="login-wrapper">
+    <!-- Brand panel -->
+    <div class="login-brand">
+      <div class="lb-logo">🛒</div>
+      <div class="lb-name">SmartCart<br><span>Admin Portal</span></div>
+      <div class="lb-desc">B.Tech Final Year Project Demonstration. AI & IoT Based Smart Shopping Trolley with Automatic Billing System.</div>
+      <div class="lb-feat">✅ Real-time Trolley Monitoring</div>
+      <div class="lb-feat">📍Š Project Sales Analytics</div>
+      <div class="lb-feat">🔍” Smart Alerts & Notifications</div>
+      <div class="lb-feat">📍¦ Product Management</div>
+    </div>
+    <!-- Form panel -->
+    <div class="login-form-panel">
+      <button class="login-back" onclick="showPage('page-role')">â† Back</button>
+      <div class="login-form-card">
+        <div class="lf-head">
+          <div class="lf-avatar">🔍</div>
+          <h2>Store Admin Login</h2>
+          <p>Sign in to manage your store</p>
+        </div>
+        <div class="login-tabs">
+          <button class="login-tab active" id="tab-pw" onclick="switchTab('pw')">Password</button>
+          <button class="login-tab" id="tab-otp" onclick="switchTab('otp')">OTP Login</button>
+        </div>
+        <form id="loginForm" onsubmit="doLogin(event)">
+          <div class="fg">
+            <label>Email / Username</label>
+            <div class="iw"><span class="ii">✉</span><input type="text" id="loginEmail" placeholder="admin@smartcart.com" value="admin@smartcart.com" required></div>
+          </div>
+          <div class="fg" id="pwGroup">
+            <label>Password</label>
+            <div class="iw">
+              <span class="ii">🔍’</span>
+              <input type="password" id="loginPw" placeholder="Enter password" value="admin123" required>
+              <button type="button" class="show-pw" onclick="togglePw()">👁️</button>
+            </div>
+          </div>
+          <div class="fg hidden" id="otpGroup">
+            <label>OTP Code</label>
+            <div class="otp-wrap">
+              <input class="otp-box" maxlength="1" type="text">
+              <input class="otp-box" maxlength="1" type="text">
+              <input class="otp-box" maxlength="1" type="text">
+              <input class="otp-box" maxlength="1" type="text">
+              <input class="otp-box" maxlength="1" type="text">
+              <input class="otp-box" maxlength="1" type="text">
+            </div>
+            <button type="button" class="otp-send">Send OTP to Registered Email</button>
+          </div>
+          <div class="form-row">
+            <label class="cb-lbl"><input type="checkbox" id="remMe"> Remember Me</label>
+            <a href="#" class="forgot">Forgot Password?</a>
+          </div>
+          <button type="submit" class="btn-login" id="loginBtn"><span>Login to Dashboard</span><span>→</span></button>
+        </form>
+        <div id="admin-login-error" style="display:none;color:#ff4f6d;font-size:0.85rem;margin-top:0.5rem;padding:0.5rem 0.75rem;background:rgba(255,79,109,0.1);border-radius:6px;border-left:3px solid #ff4f6d;"></div>
+        <div style="text-align:center;margin-top:0.75rem;font-size:0.85rem;color:#9ca3af;">
+          New admin? <button type="button" style="background:none;border:none;color:#6366f1;cursor:pointer;font-size:0.85rem;font-weight:600;padding:0;" onclick="showAdminRegisterPage()">Create Admin Account</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+  PAGE: ADMIN REGISTER
+  ============================================================ -->
+<div id="page-admin-register" class="page hidden">
+  <div class="login-bg">
+    <div class="login-blob b1"></div>
+    <div class="login-blob b2"></div>
+    <div class="login-blob b3"></div>
+  </div>
+  <div class="login-wrapper">
+    <!-- Brand panel -->
+    <div class="login-brand">
+      <div class="lb-logo">&#x1F6D2;</div>
+      <div class="lb-name">SmartCart<br><span>Admin Portal</span></div>
+      <div class="lb-desc">Create a new Store Admin account. Admin accounts have full access to manage products, orders, trolleys, and customers.</div>
+      <div class="lb-feat">&#x1F4CA; Full Store Analytics</div>
+      <div class="lb-feat">&#x1F4E6; Product &amp; Inventory Management</div>
+      <div class="lb-feat">&#x1F6D2; Smart Trolley Control</div>
+      <div class="lb-feat">&#x1F464; Customer Management</div>
+    </div>
+    <!-- Form panel -->
+    <div class="login-form-panel">
+      <button class="login-back" onclick="showPage('page-login')">&larr; Back to Login</button>
+      <div class="login-form-card">
+        <div class="lf-head">
+          <div class="lf-avatar">&#x1F9D1;&#x200D;&#x1F4BB;</div>
+          <h2>Create Admin Account</h2>
+          <p>All fields required except phone</p>
+        </div>
+        <form id="adminRegForm" onsubmit="doAdminRegister(event)">
+          <div class="fg">
+            <label>Full Name</label>
+            <div class="iw"><span class="ii">&#x1F464;</span><input type="text" id="adminRegName" placeholder="e.g. Store Manager" required></div>
+          </div>
+          <div class="fg">
+            <label>Email</label>
+            <div class="iw"><span class="ii">&#x2709;</span><input type="email" id="adminRegEmail" placeholder="admin@smartcart.com" required></div>
+          </div>
+          <div class="fg">
+            <label>Phone (optional)</label>
+            <div class="iw"><span class="ii">&#x1F4DE;</span><input type="tel" id="adminRegPhone" placeholder="+91 9876543210"></div>
+          </div>
+          <div class="fg">
+            <label>Password</label>
+            <div class="iw">
+              <span class="ii">&#x1F512;</span>
+              <input type="password" id="adminRegPw" placeholder="Min 6 characters" required>
+            </div>
+          </div>
+          <div id="admin-reg-error" style="display:none;color:#ff4f6d;font-size:0.85rem;margin-bottom:0.75rem;padding:0.5rem 0.75rem;background:rgba(255,79,109,0.1);border-radius:6px;border-left:3px solid #ff4f6d;"></div>
+          <div id="admin-reg-success" style="display:none;color:#22c55e;font-size:0.85rem;margin-bottom:0.75rem;padding:0.5rem 0.75rem;background:rgba(34,197,94,0.1);border-radius:6px;border-left:3px solid #22c55e;"></div>
+          <button type="submit" class="btn-login" id="adminRegBtn"><span>Create Admin Account</span><span>&#x2192;</span></button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ============================================================
+  PAGE: ADMIN DASHBOARD
+  ============================================================ -->
+<div id="page-admin" class="page hidden">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sb-logo">
+      <span class="sb-logo-icon">🛒</span>
+      <span class="sb-logo-text">Smart<span>Cart</span></span>
+      <button class="sb-collapse" id="collapseBtn" onclick="toggleSidebar()">◀</button>
+    </div>
+    <nav class="sb-nav">
+      <div class="sb-sec-lbl">MAIN</div>
+      <div class="sb-item active" data-sec="dashboard" onclick="showSection('dashboard')"><span class="sb-icon">📍Š</span><span class="sb-label">Dashboard</span></div>
+      <div class="sb-sec-lbl">STORE</div>
+      <div class="sb-item" data-sec="products" onclick="showSection('products')"><span class="sb-icon">📍¦</span><span class="sb-label">Products</span></div>
+      <div class="sb-item" data-sec="inventory" onclick="showSection('inventory')"><span class="sb-icon">🏪</span><span class="sb-label">Inventory</span></div>
+      <div class="sb-item" data-sec="orders" onclick="showSection('orders')"><span class="sb-icon">📍‹</span><span class="sb-label">Orders</span><span class="sb-badge rd">2</span></div>
+      <div class="sb-item" data-sec="customers" onclick="showSection('customers')"><span class="sb-icon">👁️¥</span><span class="sb-label">Customers</span></div>
+      <div class="sb-sec-lbl">COMMERCE</div>
+      <div class="sb-item" data-sec="coupons" onclick="showSection('coupons')"><span class="sb-icon">🏷️</span><span class="sb-label">Coupons & Offers</span></div>
+      <div class="sb-item" data-sec="payments" onclick="showSection('payments')"><span class="sb-icon">💳</span><span class="sb-label">Payments</span></div>
+      <div class="sb-item" data-sec="reports" onclick="showSection('reports')"><span class="sb-icon">📍ˆ</span><span class="sb-label">Reports</span></div>
+      <div class="sb-sec-lbl">IoT</div>
+      <div class="sb-item" data-sec="trolleys" onclick="showSection('trolleys')"><span class="sb-icon">🛒</span><span class="sb-label">Smart Trolleys</span><span class="sb-badge gr">3</span></div>
+      <div class="sb-item" data-sec="alerts" onclick="showSection('alerts')"><span class="sb-icon">🔍”</span><span class="sb-label">Alerts</span><span class="sb-badge rd">2</span></div>
+      <div class="sb-item" data-sec="analytics" onclick="showSection('analytics')"><span class="sb-icon">🔍¬</span><span class="sb-label">Analytics</span></div>
+      <div class="sb-sec-lbl">SYSTEM</div>
+      <div class="sb-item" data-sec="settings" onclick="showSection('settings')"><span class="sb-icon">⚙️</span><span class="sb-label">Settings</span></div>
+      <div class="sb-item" data-sec="profile" onclick="showSection('profile')"><span class="sb-icon">👁️¤</span><span class="sb-label">Admin Profile</span></div>
+      <div class="sb-item sb-logout" onclick="doLogout()"><span class="sb-icon">🚪</span><span class="sb-label">Logout</span></div>
+    </nav>
+    <div class="sb-footer">
+      <div class="sb-admin-mini">
+        <div class="sb-admin-av">A</div>
+        <div class="sb-admin-info"><div class="sb-admin-name">Admin User</div><div class="sb-admin-role">Super Admin</div></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN WRAPPER -->
+  <div class="main-wrapper" id="mainWrapper">
+
+    <!-- TOP HEADER -->
+    <header class="top-header">
+      <button class="hdr-menu" onclick="toggleSidebar()">☰</button>
+      <div class="hdr-crumb"><span>🏪</span><span id="pageTitle">Dashboard</span></div>
+      <div class="hdr-center">
+        <div class="hdr-search"><span>🔍</span><input type="text" placeholder="Search products, orders, customers..."></div>
+      </div>
+      <div class="hdr-actions">
+        <button class="ha-btn" onclick="showSection('alerts')">🔍”<span class="ha-dot">2</span></button>
+        <div class="ha-profile" onclick="showSection('profile')">
+          <div class="ha-av">A</div>
+          <div><div class="ha-name">Admin</div><div class="ha-role-txt">Super Admin</div></div>
+        </div>
+        <button class="ha-logout" onclick="doLogout()">Logout</button>
+      </div>
+    </header>
+
+    <!-- CONTENT -->
+    <main class="content-area">
+
+      <!-- ======= DASHBOARD ======= -->
+      <section id="section-dashboard" class="section active">
+        <div class="sec-header">
+          <div><h1 class="sec-title">Dashboard Overview</h1><p class="sec-sub">B.Tech Project Demonstration – Real-time KPI Statistics</p></div>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-card blue"><div class="kpi-icon">📍¦</div><div><div class="kpi-val">5</div><div class="kpi-lbl">Total Products</div></div></div>
+          <div class="kpi-card green"><div class="kpi-icon">📍‹</div><div><div class="kpi-val">5</div><div class="kpi-lbl">Today's Orders</div></div></div>
+          <div class="kpi-card orange"><div class="kpi-icon">👁️¥</div><div><div class="kpi-val">4</div><div class="kpi-lbl">Active Users</div></div></div>
+          <div class="kpi-card teal"><div class="kpi-icon">💰</div><div><div class="kpi-val">₹917</div><div class="kpi-lbl">Revenue Today</div></div></div>
+        </div>
+        <div class="charts-grid">
+          <div class="chart-card wide">
+            <div class="chart-header"><h3>Revenue Trend (Last 7 Days)</h3></div>
+            <canvas id="revenueChart" height="90"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======= PRODUCTS ======= -->
+      <section id="section-products" class="section">
+        <div class="sec-header">
+          <div><h1 class="sec-title">Product List</h1><p class="sec-sub">Manage available items in the trolley database</p></div>
+          <div class="sec-actions">
+            <button class="btn-primary" onclick="openModal('addProdModal')">+ Add Product</button>
+          </div>
+        </div>
+        <div class="table-card">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Product Name</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="prodsBody"></tbody>
+          </table>
+          <div class="tbl-footer"><span class="tbl-info">Showing 5 sample products</span></div>
+        </div>
+      </section>
+
+      <!-- ======= INVENTORY ======= -->
+      <section id="section-inventory" class="section">
+        <div class="sec-header">
+          <div><h1 class="sec-title">Inventory Management</h1><p class="sec-sub">Stock tracking and status levels</p></div>
+          <div class="sec-actions">
+            <button class="btn-primary" onclick="showToast('Reorder list generated','info')">Generate Report</button>
+          </div>
+        </div>
+        <div class="table-card">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Available Quantity</th>
+                <th>Low Stock Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="invBody"></tbody>
+          </table>
+          <div class="tbl-footer"><span class="tbl-info">Showing 5 inventory items</span></div>
+        </div>
+      </section>
+
+      <!-- ======= ORDERS ======= -->
+      <section id="section-orders" class="section">
+        <div class="sec-header">
+          <div><h1 class="sec-title">Recent Orders</h1><p class="sec-sub">View recent checkout history and orders status</p></div>
+        </div>
+        <div class="table-card">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Amount</th>
+                <th>Payment Method</th>
+                <th>Order Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="ordersBody"></tbody>
+          </table>
+          <div class="tbl-footer"><span class="tbl-info">Showing 5 recent orders</span></div>
+        </div>
+      </section>
+
+      <!-- ======= CUSTOMERS ======= -->
+      <section id="section-customers" class="section">
+        <div class="sec-header">
+          <div><h1 class="sec-title">Customer List</h1><p class="sec-sub">Manage active users and checkout access</p></div>
+        </div>
+        <div class="table-card">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Phone</th>
+                <th>Orders</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="custsBody"></tbody>
+          </table>
+          <div class="tbl-footer"><span class="tbl-info">Showing 5 customers</span></div>
+        </div>
+      </section>
+
+      <!-- ======= COUPONS ======= -->
+      <section id="section-coupons" class="section">
+        <div class="sec-header">
+          <div><h1 class="sec-title">Coupons & Offers</h1><p class="sec-sub">Configure active promo codes for shopping trolley billing</p></div>
+          <div class="sec-actions"><button class="btn-primary" onclick="openModal('addCouponModal')">+ Create Coupon</button></div>
+        </div>
+        <div class="table-card">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Coupon Code</th>
+                <th>Discount</th>
+                <th>Expiry Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="couponsBody"></tbody>
+          </table>
+          <div class="tbl-footer"><span class="tbl-info">Showing 3 coupons</span></div>
+        </div>
+      </section>
+
+      <!-- ======= PAYMENTS ======= -->
+      <section id="section-payments" class="section">
+        <div class="sec-header">
+          <div><h1 class="sec-title">Payments & Billing</h1><p class="sec-sub">Monitor billing payment methods and transactions</p></div>
+        </div>
+        <div class="two-col">
+          <div class="chart-card"><div class="chart-header"><h3>Payment Method Breakdown</h3></div><canvas id="payMethodChart" height="180"></canvas></div>
+          <div class="chart-card" style="display:flex;flex-direction:column;justify-content:center;padding:2rem">
+            <h3 style="margin-bottom:1rem;font-size:1rem;color:var(--text-muted)">Transaction Summary</h3>
+            <div style="font-size:2.5rem;font-weight:900;color:var(--secondary)">₹917</div>
+            <div style="font-size:.85rem;color:var(--text-muted)">Total transactions successfully processed today</div>
+          </div>
+        </div>
+        <div class="table-card">
+          <div style="padding:.85rem 1rem;border-bottom:1px solid var(--border);font-weight:700;font-size:.92rem">Recent Transactions</div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Txn ID</th>
+                <th>Customer</th>
+                <th>Amount</th>
+                <th>Method</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="txnBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ======= REPORTS ======= -->
+      <section id="section-reports" class="section">
+        <div class="sec-header">
+          <div><h1 class="sec-title">Sales Reports</h1><p class="sec-sub">Key reports and top items sold</p></div>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-card blue"><div class="kpi-icon">📍‹</div><div><div class="kpi-val">145</div><div class="kpi-lbl">Total Sales (Units)</div></div></div>
+          <div class="kpi-card green"><div class="kpi-icon">💰</div><div><div class="kpi-val">₹9,170</div><div class="kpi-lbl">Revenue</div></div></div>
+          <div class="kpi-card orange"><div class="kpi-icon">👁️‘</div><div><div class="kpi-val" style="font-size:1.1rem;padding-top:4px">Amul Milk</div><div class="kpi-lbl">Best Selling Product</div></div></div>
+        </div>
+        <div class="charts-grid">
+          <div class="chart-card wide">
+            <div class="chart-header"><h3>Units Sold per Product</h3></div>
+            <canvas id="rptBarChart" height="90"></canvas>
+          </div>
+        </div>
+        <div class="report-cards" style="margin-top:1.5rem">
+          <div class="report-card" onclick="genReport('Daily')"><div class="rep-icon">📍…</div><div class="rep-title">Daily Summary</div><div class="rep-btns"><button class="btn-sm bl">PDF</button><button class="btn-sm or">CSV</button></div></div>
+          <div class="report-card" onclick="genReport('Weekly')"><div class="rep-icon">📍†</div><div class="rep-title">Weekly Report</div><div class="rep-btns"><button class="btn-sm bl">PDF</button><button class="btn-sm or">CSV</button></div></div>
+          <div class="report-card" onclick="genReport('Monthly')"><div class="rep-icon">🗓</div><div class="rep-title">Monthly Report</div><div class="rep-btns"><button class="btn-sm bl">PDF</button><button class="btn-sm or">CSV</button></div></div>
+        </div>
+      </section>
+
+      <!-- ======= TROLLEYS ======= -->
+      <section id="section-trolleys" class="section">
+        <div class="sec-header">
+          <div><h1 class="sec-title">Smart Trolley Monitoring</h1><p class="sec-sub">Real-time IoT trolley battery and current user tracking</p></div>
+          <div class="sec-actions"><div class="live-ind"><span class="live-dot"></span>Live Sync</div></div>
+        </div>
+        <div class="trolley-grid" id="trolleyGrid"></div>
+      </section>
+
+      <!-- ======= ALERTS ======= -->
+      <section id="section-alerts" class="section">
+        <div class="sec-header">
+          <div><h1 class="sec-title">System Alerts</h1><p class="sec-sub">Real-time alerts triggered by sensors and trolleys</p></div>
+          <div class="sec-actions"><button class="btn-outline" onclick="markAllRead()">✓ Mark All Read</button></div>
+        </div>
+        <div class="alerts-list" id="alertsList"></div>
+      </section>
+
+      <!-- ======= ANALYTICS ======= -->
+      <section id="section-analytics" class="section">
+        <div class="sec-header">
+          <div><h1 class="sec-title">Analytics & Insights</h1><p class="sec-sub">Basic system analytics charts</p></div>
+        </div>
+        <div class="charts-grid">
+          <div class="chart-card"><div class="chart-header"><h3>Peak Hours Traffic</h3></div><canvas id="peakHoursChart" height="180"></canvas></div>
+          <div class="chart-card"><div class="chart-header"><h3>Category Contribution</h3></div><canvas id="catChart" height="180"></canvas></div>
+        </div>
+      </section>
+
+      <!-- ======= SETTINGS ======= -->
+      <section id="section-settings" class="section">
+        <div class="sec-header"><div><h1 class="sec-title">Settings</h1><p class="sec-sub">Configure store preferences and settings</p></div></div>
+        <div class="settings-grid">
+          <div class="set-card">
+            <div class="set-head">🏪 Store Information</div>
+            <div class="fg-s"><label>Store Name</label><input class="form-input" type="text" value="SmartCart Supermarket"></div>
+            <div class="fg-s"><label>Address</label><textarea class="form-input" rows="2">123 MG Road, Bangalore, Karnataka 560001</textarea></div>
+            <div class="fg-s"><label>Contact Phone</label><input class="form-input" type="text" value="+91 98765 43210"></div>
+            <button class="btn-primary" onclick="showToast('Store info saved!','success')">Save Store Info</button>
+          </div>
+          <div class="set-card">
+            <div class="set-head">💳 Payment Settings</div>
+            <div class="set-toggle-row"><span>UPI Payments</span><label class="toggle"><input type="checkbox" checked><span class="tog-sl"></span></label></div>
+            <div class="set-toggle-row"><span>Card Payments</span><label class="toggle"><input type="checkbox" checked><span class="tog-sl"></span></label></div>
+            <div class="set-toggle-row"><span>Cash on Delivery</span><label class="toggle"><input type="checkbox" checked><span class="tog-sl"></span></label></div>
+            <button class="btn-primary" style="margin-top:.85rem" onclick="showToast('Payment settings saved!','success')">Save Settings</button>
+          </div>
+          <div class="set-card">
+            <div class="set-head">🔍” Alert Notifications</div>
+            <div class="set-toggle-row"><span>Low Stock Alerts</span><label class="toggle"><input type="checkbox" checked><span class="tog-sl"></span></label></div>
+            <div class="set-toggle-row"><span>Trolley Offline Alerts</span><label class="toggle"><input type="checkbox" checked><span class="tog-sl"></span></label></div>
+            <button class="btn-primary" style="margin-top:.85rem" onclick="showToast('Notification settings saved!','success')">Save Preferences</button>
+          </div>
+          <div class="set-card">
+            <div class="set-head">🎁¨ Theme & Language</div>
+            <div class="fg-s"><label>Theme Mode</label><div class="theme-opts"><button class="theme-opt active">☀️ Light</button><button class="theme-opt">🌙 Dark</button></div></div>
+            <div class="fg-s"><label>Language</label><select class="form-input"><option>English</option><option>Hindi</option></select></div>
+            <button class="btn-primary" style="margin-top:.85rem" onclick="showToast('Preferences saved!','success')">Save Theme</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======= PROFILE ======= -->
+      <section id="section-profile" class="section">
+        <div class="sec-header"><div><h1 class="sec-title">Admin Profile</h1><p class="sec-sub">Manage credentials and view activity logs</p></div></div>
+        <div class="profile-grid">
+          <div>
+            <div class="profile-card">
+              <div class="prof-av">A</div>
+              <div class="prof-name">Admin User</div>
+              <div class="prof-role">Super Admin</div>
+              <div class="prof-meta">
+                <div>✉ admin@smartcart.com</div>
+                <div>📍ž +91 98765 43210</div>
+              </div>
+            </div>
+          </div>
+          <div class="profile-right">
+            <div class="set-card">
+              <div class="set-head">🕒 Login History</div>
+              <table class="data-table"><thead><tr><th>Date & Time</th><th>IP Address</th><th>Status</th></tr></thead><tbody id="loginHistBody"></tbody></table>
+            </div>
+            <div class="set-card">
+              <div class="set-head">📍‹ Activity Logs</div>
+              <div class="act-list" id="actLogList"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div><!-- /.main-wrapper -->
+</div><!-- /#page-admin -->
+
+<!-- ======= MODAL: ADD PRODUCT ======= -->
+<div id="addProdModal" class="modal hidden">
+  <div class="modal-overlay" onclick="closeModal('addProdModal')"></div>
+  <div class="modal-card">
+    <div class="modal-head"><h3>Add New Product</h3><button class="modal-close" onclick="closeModal('addProdModal')">✕</button></div>
+    <div class="modal-body">
+      <div class="form-row2">
+        <div class="fg-s"><label>Product Name</label><input class="form-input" type="text" placeholder="Product name"></div>
+        <div class="fg-s"><label>Category</label><select class="form-input"><option>Dairy</option><option>Bakery</option><option>Poultry</option><option>Staples</option><option>Snacks</option></select></div>
+      </div>
+      <div class="form-row2">
+        <div class="fg-s"><label>Price (₹)</label><input class="form-input" type="number" placeholder="0.00"></div>
+        <div class="fg-s"><label>Stock Quantity</label><input class="form-input" type="number" placeholder="0"></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-outline" onclick="closeModal('addProdModal')">Cancel</button>
+      <button class="btn-primary" onclick="closeModal('addProdModal');showToast('Product added successfully!','success')">Add Product</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======= MODAL: CREATE COUPON ======= -->
+<div id="addCouponModal" class="modal hidden">
+  <div class="modal-overlay" onclick="closeModal('addCouponModal')"></div>
+  <div class="modal-card">
+    <div class="modal-head"><h3>Create New Coupon</h3><button class="modal-close" onclick="closeModal('addCouponModal')">✕</button></div>
+    <div class="modal-body">
+      <div class="form-row2">
+        <div class="fg-s"><label>Coupon Code</label><input class="form-input" type="text" placeholder="e.g. SAVE15"></div>
+        <div class="fg-s"><label>Discount</label><input class="form-input" type="text" placeholder="e.g. 15% off"></div>
+      </div>
+      <div class="form-row2">
+        <div class="fg-s"><label>Expiry Date</label><input class="form-input" type="date"></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-outline" onclick="closeModal('addCouponModal')">Cancel</button>
+      <button class="btn-primary" onclick="closeModal('addCouponModal');showToast('Coupon created!','success')">Create Coupon</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="toast hidden"></div>
+
+<script src="admin.js"></script>
+</body>
+</html>
+
